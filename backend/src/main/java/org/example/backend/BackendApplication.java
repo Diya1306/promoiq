@@ -1,4 +1,4 @@
-package org.promoiq.backend;
+package org.example.backend;
 
 import jakarta.annotation.PostConstruct;
 import org.springframework.boot.SpringApplication;

@@ -1,4 +1,4 @@
-package org.promoiq.backend.config;
+package org.example.backend.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

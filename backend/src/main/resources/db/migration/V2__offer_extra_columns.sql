@@ -1,0 +1,7 @@
+ALTER TABLE offer
+    ADD COLUMN description     VARCHAR(500),
+    ADD COLUMN coupon_required BOOLEAN NOT NULL DEFAULT FALSE;
+
+ALTER TABLE coupon
+    ADD COLUMN active     BOOLEAN     NOT NULL DEFAULT TRUE,
+    ADD COLUMN created_at TIMESTAMPTZ NOT NULL DEFAULT now();

@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 const c = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
+const font = ['"Segoe UI"', "system-ui", "-apple-system", "Roboto", "sans-serif"];
 
 export default {
     darkMode: "class",
@@ -20,8 +21,8 @@ export default {
                 warn: c("warn"),
             },
             fontFamily: {
-                sans: ['"DM Sans"', "system-ui", "sans-serif"],
-                display: ['"Bricolage Grotesque"', '"DM Sans"', "system-ui", "sans-serif"],
+                sans: font,
+                display: font,
             },
         },
     },

@@ -1,8 +1,17 @@
 import PromoEngine from "./PromoEngine";
 
+/* Fonts used only inside the Hero */
+const heroFonts = `
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap");
+.hero-font { font-family: "DM Sans", system-ui, sans-serif; }
+.hero-font .font-display { font-family: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif; }
+`;
+
 export default function Hero() {
     return (
-        <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
+        <section aria-labelledby="hero-title" className="hero-font relative isolate overflow-hidden">
+            <style>{heroFonts}</style>
+
             {/* background colour shades */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
                 <div className="absolute inset-0 bg-gradient-to-br from-sage/45 via-page to-page" />
@@ -42,11 +51,11 @@ export default function Hero() {
                         </a>
 
                         <a href="#how-it-works" className="group flex items-center gap-3 text-base font-semibold">
-              <span className="relative grid h-12 w-12 place-items-center rounded-full bg-leaf text-[#17252A] transition group-hover:scale-105">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" />
-                </svg>
-              </span>
+                            <span className="relative grid h-12 w-12 place-items-center rounded-full bg-leaf text-[#17252A] transition group-hover:scale-105">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" />
+                                </svg>
+                            </span>
                             See how it works
                         </a>
                     </div>

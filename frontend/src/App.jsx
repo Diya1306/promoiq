@@ -1,17 +1,17 @@
 import { useEffect, useState } from "react";
 import Navbar from "./Navbar";
 import Hero from "./Hero";
+import Problem from "./Problem";
 
+/* Saved choice first, otherwise the system setting */
 function getInitialTheme() {
   try {
-    const saved = localStorage.getItem("promoiq-theme");
+    const saved = localStorage.getItem("theme");
     if (saved === "light" || saved === "dark") return saved;
   } catch {
-    /* storage unavailable, fall through */
+    /* storage blocked: use the system setting */
   }
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
 export default function App() {
@@ -20,25 +20,21 @@ export default function App() {
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
     try {
-      localStorage.setItem("promoiq-theme", theme);
+      localStorage.setItem("theme", theme);
     } catch {
-      /* ignore */
+      /* storage blocked: theme lasts for this visit only */
     }
   }, [theme]);
 
   const toggleTheme = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
 
   return (
-      <div className="min-h-screen bg-page text-ink">
+      <>
         <Navbar theme={theme} onToggleTheme={toggleTheme} />
         <main>
           <Hero />
-
-          {/* Next sections go here, in this order:
-            TrustBar, Problem, HowItWorks (id="how-it-works"), Features,
-            UseCases, Proof, Integrations, Security, Pricing, FAQ, FinalCTA */}
+          <Problem />
         </main>
-        {/* <Footer /> */}
-      </div>
+      </>
   );
 }

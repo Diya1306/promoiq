@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Navbar from "./Navbar";
 import Hero from "./Hero";
-import Problem from "./Problem";
+import Problem from "./Problem.jsx";
 
 /* Saved choice first, otherwise the system setting */
 function getInitialTheme() {

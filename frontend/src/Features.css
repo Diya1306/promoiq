@@ -1,0 +1,585 @@
+/* ==========================================================================
+   Features: orbit showcase + feature cards
+   Reuses the theme variables (--c-*) from index.css, so the existing
+   light/dark toggle works with no extra theme logic.
+   ========================================================================== */
+
+.ft {
+    --font-display: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+
+    /* accent tones (rgb triplets): readable on light, brighter on dark */
+    --tone-teal: 43 122 120;
+    --tone-turq: 30 150 144;
+    --tone-coral: 220 96 80;
+    --tone-amber: 196 105 0;
+    --tone-mint: 36 150 104;
+    --tone-red: 190 62 70;
+    --tone-peach: 214 112 62;
+    --tone-yellow: 166 124 0;
+
+    position: relative;
+    padding: clamp(64px, 9vw, 120px) 20px 0;
+    overflow-x: clip;
+    scroll-margin-top: 72px;
+    color: rgb(var(--c-ink));
+}
+.dark .ft {
+    --tone-teal: 58 175 169;
+    --tone-turq: 90 205 198;
+    --tone-coral: 240 140 122;
+    --tone-amber: 245 190 90;
+    --tone-mint: 110 207 165;
+    --tone-red: 232 120 125;
+    --tone-peach: 245 170 130;
+    --tone-yellow: 245 215 90;
+}
+.ft-anchor {
+    position: absolute;
+    top: -72px;
+}
+.ft-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ---------- Heading ---------- */
+.ft-intro {
+    max-width: 720px;
+    margin: 0 auto clamp(32px, 5vw, 56px);
+    text-align: center;
+}
+.ft-eyebrow {
+    margin: 0 0 14px;
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    background: rgb(var(--c-sage));
+    color: rgb(var(--c-brand));
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+.ft-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.1rem, 4.8vw, 3.3rem);
+    line-height: 1.07;
+    letter-spacing: -0.02em;
+}
+.ft-lede {
+    margin: 18px auto 0;
+    max-width: 60ch;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: rgb(var(--c-ink-soft));
+}
+
+/* ==========================================================================
+   PART 1: orbit + messages
+   ========================================================================== */
+.ft-stage {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(28px, 5vw, 56px);
+    align-items: center;
+    margin-bottom: clamp(64px, 9vw, 112px);
+}
+@media (min-width: 900px) {
+    .ft-stage {
+        grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+        justify-content: center;
+        gap: clamp(48px, 7vw, 96px);
+    }
+}
+
+.ft-orbit {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    aspect-ratio: 1;
+    margin: 0 auto;
+}
+.ft-glow {
+    position: absolute;
+    inset: 2%;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgb(var(--c-leaf) / 0.32), transparent 68%);
+}
+.ft-ring {
+    position: absolute;
+    border-radius: 9999px;
+    border: 1.5px dashed rgb(var(--c-line));
+}
+.ft-ring--outer {
+    inset: 13%;
+}
+.ft-ring--inner {
+    inset: 31%;
+    border-style: solid;
+    border-color: rgb(var(--c-line) / 0.7);
+}
+/* two tiny dots riding the inner ring, turning the other way */
+.ft-ring--inner::before,
+.ft-ring--inner::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    left: 50%;
+    margin-left: -4px;
+    background: rgb(var(--c-leaf));
+}
+.ft-ring--inner::before {
+    top: -4.5px;
+}
+.ft-ring--inner::after {
+    bottom: -4.5px;
+    background: rgb(var(--c-brand));
+}
+.ft-ring--inner {
+    animation: ft-spin-rev 34s linear infinite;
+}
+
+/* the group of icons turns slowly; each icon turns back so it stays upright */
+.ft-spin {
+    position: absolute;
+    inset: 0;
+    animation: ft-spin 56s linear infinite;
+}
+.ft-item {
+    position: absolute;
+    width: 11.5%;
+    min-width: 38px;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+}
+.ft-counter {
+    width: 100%;
+    height: 100%;
+    animation: ft-spin-rev 56s linear infinite;
+}
+.ft-chip {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 30%;
+    border: 1px solid rgb(var(--c-line));
+    background: rgb(var(--c-card));
+    color: rgb(var(--c-brand));
+    box-shadow: 0 12px 24px -14px rgb(var(--c-ink) / 0.5);
+    transition: transform 0.5s ease, background-color 0.5s ease, color 0.5s ease,
+    box-shadow 0.5s ease, border-color 0.5s ease;
+}
+.ft-chip.is-active {
+    transform: scale(1.22);
+    background: rgb(var(--c-brand));
+    border-color: rgb(var(--c-brand));
+    color: rgb(var(--c-on-brand));
+    box-shadow: 0 0 0 7px rgb(var(--c-brand) / 0.16), 0 16px 28px -14px rgb(var(--c-brand) / 0.7);
+}
+
+.ft-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 25%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    border-radius: 28%;
+    background: linear-gradient(135deg, rgb(var(--c-brand)), rgb(var(--c-ink)));
+    box-shadow: 0 24px 44px -18px rgb(var(--c-brand) / 0.8);
+}
+.ft-core svg {
+    width: 62%;
+    height: 62%;
+    fill: rgb(var(--c-on-brand));
+}
+.ft-core::before,
+.ft-core::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid rgb(var(--c-brand) / 0.5);
+    animation: ft-pulse 3.6s ease-out infinite;
+}
+.ft-core::after {
+    animation-delay: -1.8s;
+}
+
+/* messages */
+.ft-msgs {
+    text-align: center;
+    min-width: 0;
+}
+@media (min-width: 900px) {
+    .ft-msgs {
+        text-align: left;
+    }
+}
+.ft-count {
+    margin: 0 0 14px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: rgb(var(--c-brand));
+    font-variant-numeric: tabular-nums;
+}
+.ft-count span {
+    color: rgb(var(--c-ink-soft));
+    font-weight: 600;
+}
+.ft-msg-stack {
+    display: grid;
+    min-height: 7.2em;
+    align-items: start;
+}
+.ft-msg {
+    grid-area: 1 / 1;
+    margin: 0;
+    max-width: 20ch;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.7rem, 3.4vw, 2.7rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.ft-msg.is-on {
+    opacity: 1;
+    transform: translateY(0);
+}
+.ft-msg.is-prev {
+    transform: translateY(-16px);
+}
+@media (max-width: 899px) {
+    .ft-msg {
+        margin-inline: auto;
+    }
+    .ft-msg-stack {
+        min-height: 6.2em;
+    }
+}
+
+.ft-controls {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 26px;
+}
+@media (max-width: 899px) {
+    .ft-controls {
+        justify-content: center;
+    }
+}
+.ft-dots {
+    display: flex;
+    gap: 6px;
+}
+.ft-dot {
+    all: unset;
+    box-sizing: border-box;
+    cursor: pointer;
+    padding: 10px 0;
+    border-radius: 6px;
+}
+.ft-dot:focus-visible {
+    outline: 2px solid rgb(var(--c-brand));
+    outline-offset: 2px;
+}
+.ft-track {
+    display: block;
+    width: 34px;
+    height: 5px;
+    border-radius: 9999px;
+    background: rgb(var(--c-line));
+    overflow: hidden;
+    transition: width 0.4s ease;
+}
+.ft-dot.is-on .ft-track {
+    width: 56px;
+}
+.ft-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: rgb(var(--c-brand));
+    animation: ft-fill 4000ms linear forwards;
+}
+.ft-pause {
+    all: unset;
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 9999px;
+    border: 1px solid rgb(var(--c-line));
+    background: rgb(var(--c-card));
+    color: rgb(var(--c-ink));
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.ft-pause:hover {
+    background: rgb(var(--c-sage));
+}
+.ft-pause:focus-visible {
+    outline: 2px solid rgb(var(--c-brand));
+    outline-offset: 2px;
+}
+
+/* pause button, and hover on devices that have hover */
+.ft-stage.is-paused *,
+.ft-stage.is-paused *::before,
+.ft-stage.is-paused *::after {
+    animation-play-state: paused !important;
+}
+@media (hover: hover) {
+    .ft-stage:hover *,
+    .ft-stage:hover *::before,
+    .ft-stage:hover *::after {
+        animation-play-state: paused;
+    }
+}
+
+@keyframes ft-spin {
+    to { transform: rotate(360deg); }
+}
+@keyframes ft-spin-rev {
+    to { transform: rotate(-360deg); }
+}
+@keyframes ft-pulse {
+    0% { transform: scale(1); opacity: 0.7; }
+    100% { transform: scale(1.7); opacity: 0; }
+}
+@keyframes ft-fill {
+    to { width: 100%; }
+}
+
+/* ==========================================================================
+   PART 2: feature cards
+   ========================================================================== */
+.ft-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+@media (min-width: 640px) {
+    .ft-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+    .ft-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+}
+
+/* the list item handles the scroll reveal, the card handles hover */
+.ft-item-card {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.7s ease var(--d, 0ms), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+}
+.ft-item-card.is-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ft-tone-teal { --tone: var(--tone-teal); }
+.ft-tone-turq { --tone: var(--tone-turq); }
+.ft-tone-coral { --tone: var(--tone-coral); }
+.ft-tone-amber { --tone: var(--tone-amber); }
+.ft-tone-mint { --tone: var(--tone-mint); }
+.ft-tone-red { --tone: var(--tone-red); }
+.ft-tone-peach { --tone: var(--tone-peach); }
+.ft-tone-yellow { --tone: var(--tone-yellow); }
+
+.ft-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    height: 100%;
+    padding: 28px;
+    border-radius: 24px;
+    border: 1px solid rgb(var(--c-line));
+    background: rgb(var(--c-card));
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+/* soft colour detail in the corner */
+.ft-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -70px;
+    right: -70px;
+    width: 190px;
+    height: 190px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgb(var(--tone) / 0.2), transparent 68%);
+    transition: transform 0.45s ease;
+}
+/* thin accent line along the bottom edge */
+.ft-card::after {
+    content: "";
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: rgb(var(--tone) / 0.55);
+    transform: scaleX(0.28);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+.ft-card:hover {
+    transform: translateY(-6px);
+    border-color: rgb(var(--tone) / 0.55);
+    box-shadow: 0 26px 44px -28px rgb(var(--c-ink) / 0.5);
+}
+.ft-card:hover::before {
+    transform: scale(1.3);
+}
+.ft-card:hover::after {
+    transform: scaleX(1);
+}
+
+.ft-no {
+    position: absolute;
+    top: 22px;
+    right: 26px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    color: rgb(var(--tone) / 0.7);
+}
+.ft-icon {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 16px;
+    background: rgb(var(--tone) / 0.14);
+    color: rgb(var(--tone));
+}
+.ft-icon svg {
+    transition: transform 0.35s ease;
+}
+.ft-card:hover .ft-icon svg {
+    transform: scale(1.14) rotate(-6deg);
+}
+.ft-h {
+    margin: 22px 0 10px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.28rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+.ft-p {
+    margin: 0;
+    line-height: 1.68;
+    color: rgb(var(--c-ink-soft));
+}
+
+/* ---------- Closing CTA ---------- */
+.ft-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 32px;
+    margin-top: clamp(40px, 6vw, 64px);
+    padding: clamp(24px, 4vw, 36px) clamp(24px, 4vw, 44px);
+    border-radius: 28px;
+    border: 1px solid rgb(var(--c-line));
+    background: linear-gradient(120deg, rgb(var(--c-sage)), rgb(var(--c-card)));
+}
+.ft-cta-text {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.4rem, 2.8vw, 2rem);
+    letter-spacing: -0.015em;
+}
+.ft-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 26px;
+    border-radius: 14px;
+    background: rgb(var(--c-brand));
+    color: rgb(var(--c-on-brand));
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 14px 28px -14px rgb(var(--c-brand) / 0.8);
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+.ft-cta-btn svg {
+    transition: transform 0.2s ease;
+}
+.ft-cta-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+}
+.ft-cta-btn:hover svg {
+    transform: translateX(4px);
+}
+
+/* ---------- Reduced motion: still, no auto-advancing ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .ft-spin,
+    .ft-counter,
+    .ft-ring--inner,
+    .ft-core::before,
+    .ft-core::after,
+    .ft-fill {
+        animation: none;
+    }
+    .ft-core::before,
+    .ft-core::after {
+        display: none;
+    }
+    .ft-item-card {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .ft-msg,
+    .ft-chip,
+    .ft-track {
+        transition: none;
+    }
+    .ft-card,
+    .ft-card::before,
+    .ft-card::after,
+    .ft-icon svg,
+    .ft-cta-btn,
+    .ft-cta-btn svg {
+        transition: none;
+    }
+    .ft-card:hover,
+    .ft-card:hover::before,
+    .ft-card:hover .ft-icon svg,
+    .ft-cta-btn:hover,
+    .ft-cta-btn:hover svg {
+        transform: none;
+    }
+    .ft-card:hover::after {
+        transform: scaleX(0.28);
+    }
+    /* fixed full bar so the active message is still shown in the progress list */
+    .ft-dot.is-on .ft-fill {
+        width: 100%;
+    }
+}

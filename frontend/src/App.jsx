@@ -4,6 +4,7 @@ import Hero from "./Hero";
 import Problem from "./Problem.jsx";
 import HowItWorks from "./HowItWorks";
 import Features from "./Features";
+import AuthPage from "./AuthPage";
 
 /* Saved choice first, otherwise the system setting */
 function getInitialTheme() {
@@ -18,6 +19,7 @@ function getInitialTheme() {
 
 export default function App() {
     const [theme, setTheme] = useState(getInitialTheme);
+    const [hash, setHash] = useState(window.location.hash);
 
     useEffect(() => {
         document.documentElement.classList.toggle("dark", theme === "dark");
@@ -28,7 +30,31 @@ export default function App() {
         }
     }, [theme]);
 
+    /* Re-render when the URL hash changes (#login, #signup, ...) */
+    useEffect(() => {
+        const onHashChange = () => setHash(window.location.hash);
+        window.addEventListener("hashchange", onHashChange);
+        return () => window.removeEventListener("hashchange", onHashChange);
+    }, []);
+
+    const isAuth = hash === "#login" || hash === "#signup";
+
+    useEffect(() => {
+        if (isAuth) window.scrollTo(0, 0);
+    }, [isAuth]);
+
     const toggleTheme = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
+
+    if (isAuth) {
+        return (
+            <>
+                <a href="#top" className="absolute left-4 top-4 text-sm font-semibold underline dark:text-white">
+                    Back to home
+                </a>
+                <AuthPage key={hash} startWithSignUp={hash === "#signup"} />
+            </>
+        );
+    }
 
     return (
         <>
